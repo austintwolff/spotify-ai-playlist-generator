@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Error - Spotify AI Generator{% endblock %}
+
+{% block styles %}
+.error-container {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.error-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+}
+
+.error-message {
+    background: rgba(255, 100, 100, 0.2);
+    border: 2px solid #ff6464;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <div class="error-icon">⚠️</div>
+    <h1>Oops! Something went wrong</h1>
+    <div class="error-message">
+        <strong>Error:</strong> {{ error }}
+    </div>
+    <div class="actions">
+        <a href="/form" class="btn">Try Again</a>
+        <a href="/logout" class="btn btn-secondary">Logout</a>
+    </div>
+</div>
+{% endblock %}

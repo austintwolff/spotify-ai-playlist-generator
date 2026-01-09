@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}Configure Playlist - Spotify AI Generator{% endblock %}
+
+{% block styles %}
+.form-group {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #1DB954;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 12px;
+    background: #282828;
+    border: 2px solid #535353;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+    outline: none;
+    border-color: #1DB954;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.help-text {
+    font-size: 0.875rem;
+    color: #b3b3b3;
+    margin-top: 5px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    font-size: 1.125rem;
+}
+{% endblock %}
+
+{% block content %}
+<h1>🎵 AI Playlist Generator</h1>
+<p class="subtitle">Create harmonically-mixed playlists with AI-generated artwork</p>
+
+<form action="/process" method="POST">
+    <div class="form-group">
+        <label for="uri">Spotify Track Link (optional)</label>
+        <input type="text" id="uri" name="uri" placeholder="https://open.spotify.com/track/...">
+        <p class="help-text">Leave empty to use your current top track</p>
+    </div>
+
+    <div class="form-group">
+        <label for="songnum">Number of Songs</label>
+        <input type="number" id="songnum" name="songnum" value="10" min="1" max="50">
+    </div>
+
+    <div class="form-group">
+        <label for="art">Album Art Style</label>
+        <select id="art" name="art">
+            <option value="Dali">Salvador Dalí</option>
+            <option value="Van Gogh">Vincent van Gogh</option>
+            <option value="Picasso">Pablo Picasso</option>
+            <option value="Monet">Claude Monet</option>
+            <option value="Warhol">Andy Warhol</option>
+            <option value="Kandinsky">Wassily Kandinsky</option>
+        </select>
+    </div>
+
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="danceability">Danceability</label>
+            <select id="danceability" name="danceability">
+                <option value="">Any</option>
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="energy">Energy</label>
+            <select id="energy" name="energy">
+                <option value="">Any</option>
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="valence">Mood</label>
+            <select id="valence" name="valence">
+                <option value="">Any</option>
+                <option value="Happy">Happy</option>
+                <option value="Neutral" selected>Neutral</option>
+                <option value="Sad">Sad</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="popularity">Popularity</label>
+            <select id="popularity" name="popularity">
+                <option value="">Any</option>
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low (Discover)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="type">Track Type</label>
+            <select id="type" name="type">
+                <option value="">Any</option>
+                <option value="Vocal" selected>Vocal</option>
+                <option value="Instrumental">Instrumental</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="checkbox-group">
+            <input type="checkbox" id="includelink" name="includelink" value="checked" checked>
+            <label for="includelink" style="margin: 0;">Include seed track in playlist</label>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="checkbox-group">
+            <input type="checkbox" id="createplaylist" name="createplaylist" value="checked" checked>
+            <label for="createplaylist" style="margin: 0;">Create playlist on Spotify</label>
+        </div>
+    </div>
+
+    <button type="submit" class="btn submit-btn">Generate Playlist</button>
+</form>
+{% endblock %}
